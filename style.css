@@ -1,0 +1,515 @@
+/* ============================================================
+   GLOBAL RESET
+============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+    min-height: 100vh;
+}
+
+.dashboard {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    width: 100%;
+    padding: 0 46px 60px;
+}
+
+
+/* ============================================================
+   TOP NAVBAR
+============================================================ */
+
+.top-navbar {
+    width: 100%;
+    min-height: 115px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 0;
+}
+
+.brand h1 {
+    font-size: 44px;
+    font-weight: 800;
+    color: #2563eb;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.brand h1 span {
+    display: block;
+    font-size: 42px;
+    margin-top: 5px;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 25px;
+    color: #24344d;
+}
+
+.nav-icons > i {
+    cursor: pointer;
+}
+
+.profile-icon {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    background: #eaf1ff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #24344d;
+}
+
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+.page-header {
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.header-left h2 {
+    font-size: 58px;
+    font-weight: 800;
+    color: #172033;
+    letter-spacing: -2px;
+}
+
+.header-left p {
+    margin-top: 15px;
+    font-size: 22px;
+    color: #64748b;
+}
+
+
+/* ============================================================
+   FORECAST INPUT
+============================================================ */
+
+.forecast-input {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 38px;
+}
+
+.forecast-input input {
+    flex: 1;
+
+    height: 68px;
+
+    border: 1px solid #dce4ef;
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    padding: 0 22px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 17px;
+
+    color: #172033;
+
+    outline: none;
+
+    box-shadow: 0 5px 20px rgba(30, 60, 100, 0.03);
+}
+
+.forecast-input input::placeholder {
+    color: #94a3b8;
+}
+
+.forecast-input input:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.forecast-input button {
+    min-width: 290px;
+    height: 68px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.25);
+}
+
+.forecast-input button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.forecast-input button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   KPI CARDS
+============================================================ */
+
+.cards {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
+
+    margin-bottom: 45px;
+}
+
+.card {
+    min-height: 235px;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e9f2;
+
+    border-radius: 24px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 12px 35px rgba(31, 52, 79, 0.06);
+
+    transition: 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 16px 40px rgba(31, 52, 79, 0.09);
+}
+
+.card-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+.circle-icon {
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: #edf4ff;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #2563eb;
+
+    font-size: 23px;
+
+    flex-shrink: 0;
+}
+
+.badge {
+    padding: 10px 14px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.badge.blue {
+    background: #dceaff;
+    color: #2563eb;
+}
+
+.badge.purple {
+    background: #eee7ff;
+    color: #7c3aed;
+}
+
+.badge.green {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.card h5 {
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #687386;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.3px;
+
+    margin-bottom: 14px;
+}
+
+.card h3 {
+    font-size: 31px;
+
+    font-weight: 800;
+
+    color: #2563eb;
+}
+
+
+/* ============================================================
+   AI DASHBOARD
+============================================================ */
+
+.ai-dashboard {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(360px, 1fr);
+
+    gap: 32px;
+}
+
+.ai-placeholder {
+    min-height: 570px;
+
+    background: #ffffff;
+
+    border: 2px dashed #d5dfed;
+
+    border-radius: 25px;
+
+    padding: 45px;
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.ai-placeholder > i {
+    font-size: 65px;
+
+    color: #2563eb;
+
+    margin: 20px 0 25px;
+}
+
+.ai-placeholder h2 {
+    font-size: 30px;
+
+    font-weight: 800;
+
+    color: #172033;
+
+    margin-bottom: 20px;
+}
+
+.ai-placeholder > p {
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    color: #6b778c;
+
+    max-width: 650px;
+}
+
+
+/* ============================================================
+   FORECAST CHART
+============================================================ */
+
+.forecast-chart-container {
+    min-height: 600px;
+}
+
+.chart-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    height: 350px;
+
+    margin-top: 25px;
+}
+
+.chart-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* ============================================================
+   FORECAST RESULT
+============================================================ */
+
+.forecast-value {
+    margin-top: 20px;
+
+    font-size: 34px;
+
+    font-weight: 800;
+
+    color: #2563eb;
+}
+
+.prediction-path {
+    margin-top: 10px;
+
+    color: #64748b;
+}
+
+
+/* ============================================================
+   ANALYSIS
+============================================================ */
+
+.analysis-details {
+    width: 100%;
+
+    margin-top: 25px;
+
+    text-align: left;
+
+    line-height: 2;
+}
+
+.analysis-details p {
+    margin: 5px 0;
+
+    font-size: 16px;
+
+    color: #64748b;
+}
+
+.analysis-details strong {
+    color: #273449;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1200px) {
+
+    .cards {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .ai-dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .main-content {
+        padding: 0 25px 50px;
+    }
+
+    .forecast-input {
+        flex-direction: column;
+    }
+
+    .forecast-input button {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .header-left h2 {
+        font-size: 42px;
+    }
+
+    .header-left p {
+        font-size: 17px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .brand h1 {
+        font-size: 34px;
+    }
+
+    .brand h1 span {
+        font-size: 32px;
+    }
+
+    .nav-icons {
+        gap: 12px;
+        font-size: 20px;
+    }
+
+    .profile-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .card {
+        min-height: 200px;
+    }
+}

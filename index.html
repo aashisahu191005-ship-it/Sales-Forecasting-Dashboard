@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SalesForecast AI Dashboard</title>
+
+
+    <!-- GOOGLE FONT -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- CHART.JS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+
+    <!-- YOUR CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <div class="dashboard">
+
+        <main class="main-content">
+
+
+            <!-- =========================================
+                 TOP NAVBAR
+            ========================================== -->
+
+            <header class="top-navbar">
+
+                <div class="brand">
+
+                    <h1>
+                        SalesForecast
+                        <span>AI</span>
+                    </h1>
+
+                </div>
+
+
+                <div class="nav-icons">
+
+                    <i
+                        class="fa-regular fa-bell"
+                        title="Notifications"
+                    ></i>
+
+
+                    <i
+                        class="fa-solid fa-gear"
+                        title="Settings"
+                    ></i>
+
+
+                    <div class="profile-icon">
+
+                        <i
+                            class="fa-solid fa-user"
+                        ></i>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =========================================
+                 PAGE HEADER
+            ========================================== -->
+
+            <section class="page-header">
+
+                <div class="header-left">
+
+                    <h2>
+                        Overview
+                    </h2>
+
+                    <p>
+                        Real-time revenue metrics and
+                        AI-driven projections.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 FORECAST INPUT
+            ========================================== -->
+
+            <section class="forecast-input">
+
+                <input
+                    type="text"
+                    id="itemIdInput"
+                    placeholder="Enter Item ID e.g. FUR-FU-10003247"
+                    autocomplete="off"
+                >
+
+
+                <button
+                    type="button"
+                    id="forecastBtn"
+                    onclick="getForecast(document.getElementById('itemIdInput').value)"
+                >
+
+                    <i
+                        class="fa-solid fa-wand-magic-sparkles"
+                    ></i>
+
+                    Generate AI Forecast
+
+                </button>
+
+            </section>
+
+
+            <!-- =========================================
+                 KPI CARDS
+            ========================================== -->
+
+            <section class="cards">
+
+
+                <!-- TOTAL REVENUE -->
+
+                <div class="card">
+
+                    <div class="card-top">
+
+                        <div class="circle-icon">
+
+                            <i
+                                class="fa-solid fa-dollar-sign"
+                            ></i>
+
+                        </div>
+
+                        <span
+                            class="badge blue"
+                            id="revenueStatus"
+                        >
+                            AI Predicting...
+                        </span>
+
+                    </div>
+
+                    <h5>
+                        Total Revenue
+                    </h5>
+
+                    <h3 id="totalRevenue">
+                        --
+                    </h3>
+
+                </div>
+
+
+                <!-- MONTHLY SALES -->
+
+                <div class="card">
+
+                    <div class="card-top">
+
+                        <div class="circle-icon">
+
+                            <i
+                                class="fa-solid fa-chart-column"
+                            ></i>
+
+                        </div>
+
+                        <span
+                            class="badge blue"
+                            id="salesStatus"
+                        >
+                            AI Predicting...
+                        </span>
+
+                    </div>
+
+                    <h5>
+                        Monthly Sales
+                    </h5>
+
+                    <h3 id="monthlySales">
+                        --
+                    </h3>
+
+                </div>
+
+
+                <!-- FORECAST REVENUE -->
+
+                <div class="card">
+
+                    <div class="card-top">
+
+                        <div class="circle-icon">
+
+                            <i
+                                class="fa-solid fa-robot"
+                            ></i>
+
+                        </div>
+
+                        <span class="badge purple">
+                            AI Forecast
+                        </span>
+
+                    </div>
+
+                    <h5>
+                        Forecast Revenue
+                    </h5>
+
+                    <h3 id="forecastRevenue">
+                        --
+                    </h3>
+
+                </div>
+
+
+                <!-- REVENUE GROWTH -->
+
+                <div class="card">
+
+                    <div class="card-top">
+
+                        <div class="circle-icon">
+
+                            <i
+                                class="fa-solid fa-arrow-trend-up"
+                            ></i>
+
+                        </div>
+
+                        <span
+                            class="badge blue"
+                            id="growthStatus"
+                        >
+                            AI Predicting...
+                        </span>
+
+                    </div>
+
+                    <h5>
+                        Revenue Growth
+                    </h5>
+
+                    <h3 id="growthRate">
+                        --
+                    </h3>
+
+                </div>
+
+
+                <!-- TOTAL ORDERS -->
+
+                <div class="card">
+
+                    <div class="card-top">
+
+                        <div class="circle-icon">
+
+                            <i
+                                class="fa-solid fa-cart-shopping"
+                            ></i>
+
+                        </div>
+
+                        <span
+                            class="badge blue"
+                            id="ordersStatus"
+                        >
+                            AI Predicting...
+                        </span>
+
+                    </div>
+
+                    <h5>
+                        Total Orders
+                    </h5>
+
+                    <h3 id="totalOrders">
+                        --
+                    </h3>
+
+                </div>
+
+
+                <!-- PROFIT MARGIN -->
+
+                <div class="card">
+
+                    <div class="card-top">
+
+                        <div class="circle-icon">
+
+                            <i
+                                class="fa-solid fa-chart-pie"
+                            ></i>
+
+                        </div>
+
+                        <span
+                            class="badge blue"
+                            id="marginStatus"
+                        >
+                            AI Predicting...
+                        </span>
+
+                    </div>
+
+                    <h5>
+                        Profit Margin
+                    </h5>
+
+                    <h3 id="profitMargin">
+                        --
+                    </h3>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 AI DASHBOARD
+            ========================================== -->
+
+            <section class="ai-dashboard">
+
+
+                <!-- =====================================
+                     FORECAST GRAPH
+                ====================================== -->
+
+                <div
+                    class="ai-placeholder forecast-chart-container"
+                    id="forecastContainer"
+                >
+
+                    <i
+                        class="fa-solid fa-chart-line"
+                    ></i>
+
+
+                    <h2>
+                        AI Revenue Forecast
+                    </h2>
+
+
+                    <p>
+                        Historical sales and AI forecast
+                        will appear here after prediction.
+                    </p>
+
+
+                    <div class="chart-wrapper">
+
+                        <canvas
+                            id="forecastChart"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     AI ANALYSIS
+                ====================================== -->
+
+                <div
+                    class="ai-placeholder"
+                    id="analysisContainer"
+                >
+
+                    <i
+                        class="fa-solid fa-brain"
+                    ></i>
+
+
+                    <h2>
+                        AI Forecast Analysis
+                    </h2>
+
+
+                    <p>
+                        AI-generated business insights,
+                        recommendations and future sales
+                        analysis will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script
+        src="script.js"
+    ></script>
+
+
+</body>
+
+</html>
